@@ -1,0 +1,13 @@
+{
+  "name": "community-hub-quiz",
+  "version": "1.0.0",
+  "description": "Community Hub İstanbul - QR tabanlı Quiz Night mobil cevap ve moderatör kontrol sistemi (5-8 saat otomatik veri saklama).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

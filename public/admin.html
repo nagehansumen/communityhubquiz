@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F3F0" />
+  <title>Moderatör Paneli · Community Hub Quiz Night</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle brand confetti accents -->
+  <div class="bg-confetti" aria-hidden="true">
+    <i class="cf-dot" style="left:2%; top:14%; width:14px; height:14px; background:var(--blue);"></i>
+    <i class="cf-sq" style="right:3%; top:20%; width:18px; height:18px; background:var(--lime);"></i>
+    <i class="cf-arc" style="left:1.5%; bottom:12%; width:48px; height:48px; color:var(--orange);"></i>
+    <i class="cf-dot" style="right:4%; bottom:10%; width:12px; height:12px; background:var(--pink);"></i>
+  </div>
+
+  <div class="brand-strip no-print">
+    <span>Community Hub</span>
+    <span class="dot-accent"></span>
+    <span>Moderatör & Cevap Kontrol Merkezi</span>
+  </div>
+
+  <main class="admin-shell">
+    <!-- Topbar -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="logo-wordmark">
+          <span class="logo-mark">COMMUNITY</span>
+          <span class="logo-sub">moderatör</span>
+        </div>
+        <div id="ttlSummary" class="brand-meta">Veri saklama: --</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a href="index.html" target="_blank" class="btn btn-secondary btn-sm" style="font-size:12px;">Misafir Ekranı ↗</a>
+        <div id="liveBadge" class="live-badge">
+          <span class="live-dot"></span>
+          <span id="liveText">Bağlanıyor</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PIN Auth Gate -->
+    <section id="authView" class="card" style="max-width:440px; width:100%; margin:32px auto;">
+      <p class="eyebrow">Yetkili Girişi</p>
+      <h1 class="card-title">Moderatör <span class="hl hl--lime hl--r2">Paneli</span></h1>
+      <p class="card-desc">
+        30 masanın cevaplarını canlı kontrol etmek ve soruları yönetmek için moderatör kodunu girin.
+      </p>
+      <form id="authForm">
+        <div class="field">
+          <label for="pinInput">Moderatör Kodu</label>
+          <input
+            id="pinInput"
+            class="input"
+            type="password"
+            placeholder="Varsayılan: hub2026"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <button id="authBtn" type="submit" class="btn btn-primary btn-block">
+          <span>Giriş Yap</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div id="authError" class="status-banner err hidden"></div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section id="dashboardView" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- Navigation Tabs -->
+      <nav class="tabs no-print">
+        <button type="button" class="tab-btn active" data-tab="grade">⚡ Cevap Kontrolü</button>
+        <button type="button" class="tab-btn" data-tab="scores">🏆 Puan Tablosu</button>
+        <button type="button" class="tab-btn" data-tab="audit">🔎 İtiraz & Geçmiş</button>
+        <button type="button" class="tab-btn" data-tab="qr">📱 QR & Oturum</button>
+      </nav>
+
+      <!-- TAB 1: Fast Answer Grading -->
+      <div id="tab-grade" class="tab-panel" style="display:flex; flex-direction:column; gap:12px;">
+        <!-- Question Controls -->
+        <div class="card">
+          <div class="control-bar">
+            <div class="q-stepper">
+              <button id="prevQBtn" type="button" class="btn btn-secondary btn-sm" title="Önceki soru">◀</button>
+              <div id="adminQNum" class="q-stepper-val">Soru 1</div>
+              <button id="nextQViewBtn" type="button" class="btn btn-secondary btn-sm" title="Sonraki soruya geç">▶</button>
+            </div>
+
+            <div class="control-actions">
+              <button id="toggleLockBtn" type="button" class="btn btn-danger btn-sm">🔒 Cevapları Kilitle</button>
+              <button id="newNextQBtn" type="button" class="btn btn-primary btn-sm">+ Yeni Soru Aç</button>
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <input id="qLabelInput" class="input" style="padding:9px 12px; font-size:14px;" placeholder="İsteğe bağlı: Soru başlığı (misafir görür)" />
+            <input id="qKeyInput" class="input" style="padding:9px 12px; font-size:14px;" placeholder="Gizli not: Doğru cevap (sadece kontrol ekibi görür)" />
+            <select id="qPointsSelect" class="select" style="padding:9px 10px; font-size:14px;" title="Soru puanı">
+              <option value="1">1 Puan</option>
+              <option value="2">2 Puan</option>
+              <option value="3">3 Puan</option>
+              <option value="5">5 Puan</option>
+            </select>
+            <button id="saveMetaBtn" type="button" class="btn btn-secondary btn-sm">Kaydet</button>
+          </div>
+        </div>
+
+        <!-- Filters & Fast Group Toggle -->
+        <div class="stats-strip">
+          <div id="filterPills" class="filter-pills"></div>
+          <button id="groupToggleBtn" type="button" class="toggle-chip">
+            ⚡ Aynı Cevapları Grupla: <strong id="groupToggleState">Kapalı</strong>
+          </button>
+        </div>
+
+        <!-- Answer List -->
+        <div id="answerFeed" class="answer-feed"></div>
+      </div>
+
+      <!-- TAB 2: Scoreboard -->
+      <div id="tab-scores" class="tab-panel hidden">
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+            <div>
+              <p class="eyebrow" style="margin-bottom:4px;">Canlı Sıralama</p>
+              <h2 class="card-title" style="margin:0;">Puan <span class="hl hl--lime hl--r1">Tablosu</span></h2>
+            </div>
+            <span id="activeTablesCount" class="pill pill-accent">0 / 30 Masa Aktif</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Sıra</th>
+                  <th>Masa</th>
+                  <th>Takım Adı</th>
+                  <th>Doğru</th>
+                  <th>Cevaplanan</th>
+                  <th>Puan</th>
+                </tr>
+              </thead>
+              <tbody id="scoreTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Dispute / Audit Lookup (5-8 Hour Record) -->
+      <div id="tab-audit" class="tab-panel hidden">
+        <div class="card">
+          <p class="eyebrow" style="margin-bottom:4px;">5–8 Saat Kayıt Arşivi</p>
+          <h2 class="card-title">İtiraz & <span class="hl hl--orange hl--r2">Geçmiş</span></h2>
+          <p class="card-desc">
+            Bir masa herhangi bir soruya itiraz ettiğinde masa veya soru seçip saniyeler içinde tam gönderim saatini, değişiklik geçmişini ve değerlendirmeyi kontrol edebilirsiniz.
+          </p>
+
+          <div class="audit-filters">
+            <select id="auditTableFilter" class="select" style="padding:10px 12px; font-size:14px;">
+              <option value="all">Tüm Masalar</option>
+            </select>
+            <select id="auditQuestionFilter" class="select" style="padding:10px 12px; font-size:14px;">
+              <option value="all">Tüm Sorular</option>
+            </select>
+            <input id="auditSearchInput" class="input audit-search" style="padding:10px 12px; font-size:14px;" placeholder="Cevap veya takım adı ara..." />
+          </div>
+
+          <div id="auditFeed" class="answer-feed"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: QR Codes & 5-8 Hour Retention / Session Control -->
+      <div id="tab-qr" class="tab-panel hidden" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="qr-hero-grid no-print">
+          <!-- General Venue QR -->
+          <div class="card">
+            <p class="eyebrow" style="margin-bottom:4px;">Masa Bağlantısı</p>
+            <h2 class="card-title">Genel Salon QR</h2>
+            <p class="card-desc">
+              Tek bir QR kod ile tüm misafirler bağlanıp masasını (1–30) kendisi seçebilir.
+            </p>
+            <div class="field">
+              <label for="baseUrlInput">Misafir Bağlantı Adresi (Domain veya Yerel IP)</label>
+              <input id="baseUrlInput" class="input" style="padding:10px 12px; font-size:14px;" />
+            </div>
+            <div id="generalQrBox" class="qr-box"></div>
+          </div>
+
+          <!-- 5-8 Hour Retention & Reset -->
+          <div class="card">
+            <p class="eyebrow" style="margin-bottom:4px;">Otomatik Temizlik</p>
+            <h2 class="card-title">Veri Saklama (5–8 Saat)</h2>
+            <p class="card-desc">
+              Oturum verileri seçilen süre boyunca itirazlar için diskte güvenle tutulur, süre dolduğunda otomatik olarak silinir.
+            </p>
+
+            <div id="retentionStatusBox" class="status-banner warn" style="margin-top:0;"></div>
+
+            <div class="retention-options" id="retentionButtons">
+              <button type="button" class="ret-btn" data-hours="5">5 Saat</button>
+              <button type="button" class="ret-btn" data-hours="6">6 Saat</button>
+              <button type="button" class="ret-btn" data-hours="7">7 Saat</button>
+              <button type="button" class="ret-btn" data-hours="8">8 Saat</button>
+            </div>
+
+            <hr style="border:none; border-top:2px dashed rgba(36,17,45,0.22); margin:16px 0;" />
+
+            <h3 style="margin:0 0 6px; font-family:var(--display); font-weight:900; font-size:16px;">Yeni Quiz Night Başlat</h3>
+            <p class="card-desc" style="margin-bottom:12px;">
+              Ertesi etkinlik için tüm masaları ve eski cevapları tek tıkla sıfırlayıp temiz bir gece başlatın.
+            </p>
+            <button id="resetSessionBtn" type="button" class="btn btn-danger btn-block">
+              Oturumu Sıfırla & Yeni Quiz Night Başlat
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable 30-Table QR Cards -->
+        <div class="card">
+          <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <div>
+              <p class="eyebrow" style="margin-bottom:4px;">Lamine Edilebilir A4 Seti</p>
+              <h2 class="card-title" style="margin:0;">30 Masa İçin Hazır QR Kartları</h2>
+              <p class="card-desc" style="margin:4px 0 0;">
+                Her kart o masanın numarasını otomatik seçer (<code>?masa=1</code> .. <code>?masa=30</code>). Bir kez bastırıp her quiz night'ta kullanabilirsiniz.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="togglePrintSheetBtn" type="button" class="btn btn-secondary btn-sm">30 Kartı Göster</button>
+              <button id="printQrBtn" type="button" class="btn btn-primary btn-sm">🖨️ A4 Yazdır / PDF</button>
+            </div>
+          </div>
+
+          <div id="printQrGrid" class="print-qr-grid hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

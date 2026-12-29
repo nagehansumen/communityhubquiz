@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F3F0" />
+  <title>Community Hub · Quiz Night</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Signature geometric confetti accents -->
+  <div class="bg-confetti" aria-hidden="true">
+    <i class="cf-dot" style="left:4%; top:12%; width:14px; height:14px; background:var(--blue);"></i>
+    <i class="cf-sq" style="right:6%; top:24%; width:16px; height:16px; background:var(--lime);"></i>
+    <i class="cf-arc" style="left:2%; bottom:18%; width:42px; height:42px; color:var(--orange);"></i>
+    <i class="cf-dot" style="right:8%; bottom:12%; width:12px; height:12px; background:var(--pink);"></i>
+  </div>
+
+  <!-- Top dark plum brand strip -->
+  <div class="brand-strip">
+    <span>Community Hub</span>
+    <span class="dot-accent"></span>
+    <span>Quiz Night İstanbul</span>
+  </div>
+
+  <main class="guest-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-wordmark">
+          <span class="logo-mark">COMMUNITY</span>
+          <span class="logo-sub">quiz night</span>
+        </div>
+      </div>
+      <div id="liveBadge" class="live-badge">
+        <span class="live-dot"></span>
+        <span id="liveText">Bağlanıyor</span>
+      </div>
+    </header>
+
+    <!-- STEP 1: Table & Team Selection -->
+    <section id="setupView" class="card hidden">
+      <p class="eyebrow">Masa Kaydı</p>
+      <h1 class="card-title">Masanızı <span class="hl hl--orange hl--r1">Seçin</span></h1>
+      <p class="card-desc">
+        QR ile bağlandınız. Masa numaranızı seçip takım adınızı yazın, hemen oyuna geçelim.
+      </p>
+
+      <div id="qrPrefillNote" class="status-banner warn hidden" style="margin-top:0; margin-bottom:14px;">
+        <span id="qrPrefillText"></span>
+      </div>
+
+      <div class="field">
+        <label>Masa Numarası (1 – <span id="maxTablesLabel">30</span>)</label>
+        <div id="tableGrid" class="table-grid"></div>
+      </div>
+
+      <form id="joinForm">
+        <div class="field">
+          <label for="teamNameInput">Takım Adınız</label>
+          <input
+            id="teamNameInput"
+            class="input"
+            type="text"
+            maxlength="48"
+            autocomplete="off"
+            placeholder="Örn: Galata Kuşları"
+            required
+          />
+        </div>
+        <button id="joinBtn" type="submit" class="btn btn-primary btn-block">
+          <span>Quiz'e Katıl</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div id="setupError" class="status-banner err hidden"></div>
+    </section>
+
+    <!-- STEP 2: Active Quiz Screen -->
+    <section id="playView" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- Team Identity Strip -->
+      <div class="team-strip">
+        <div class="team-strip-left">
+          <span id="activeMasaChip" class="masa-chip">MASA 1</span>
+          <span id="activeTeamName" class="team-name-display">Takım</span>
+        </div>
+        <button id="changeTableBtn" type="button" class="btn btn-ghost">Değiştir</button>
+      </div>
+
+      <!-- Current Question Ticket Card -->
+      <div class="question-hero">
+        <div class="ticket-head">
+          <div class="question-meta-row">
+            <div id="questionNumDisplay" class="question-num">Soru 1</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span id="questionPointsBadge" class="pill pill-accent hidden">+2 Puan</span>
+              <span id="questionStatusPill" class="pill pill-open">● Cevaplar Açık</span>
+            </div>
+          </div>
+          <p id="questionLabelDisplay" class="question-label hidden"></p>
+        </div>
+
+        <div class="ticket-perf" aria-hidden="true"></div>
+
+        <div class="ticket-body">
+          <form id="answerForm">
+            <div class="field" style="margin-bottom:12px;">
+              <label for="answerInput">Cevabınız</label>
+              <textarea
+                id="answerInput"
+                class="textarea"
+                maxlength="280"
+                rows="3"
+                placeholder="Moderatör soruyu sorduğunda cevabınızı buraya yazın..."
+              ></textarea>
+            </div>
+            <button id="submitAnswerBtn" type="submit" class="btn btn-primary btn-block">
+              Cevabı Gönder
+            </button>
+          </form>
+
+          <div id="answerFeedback" class="status-banner ok hidden"></div>
+        </div>
+      </div>
+
+      <!-- Own Submitted Answers History -->
+      <div class="card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <h2 class="card-title" style="margin:0; font-size:1.1rem;">Gönderdiğimiz Cevaplar</h2>
+          <span id="myScorePill" class="pill pill-open">0 Puan</span>
+        </div>
+        <div id="myHistoryList" class="history-list">
+          <div style="font-size:13.5px; color:var(--ink-soft);">Henüz cevap göndermediniz.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <div id="retentionNote">Cevaplar itiraz kontrolü için geçici olarak saklanır ve süre sonunda otomatik silinir.</div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="guest.js"></script>
+</body>
+</html>

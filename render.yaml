@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: community-hub-quiz
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PIN
+        value: hub2026
+      - key: RETENTION_HOURS
+        value: "6"
+      - key: TABLE_COUNT
+        value: "30"
