@@ -72,7 +72,7 @@ function createFreshSession(retentionHours = DEFAULT_RETENTION_HOURS, tableCount
   };
 }
 
-let session = loadSession();
+var session = loadSession();
 const sseClients = new Set();
 
 function ensureDataDir() {
